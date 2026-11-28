@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-slate-800 text-[13px] antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200 rounded-lg shadow-sm;
+  }
+  .card-title {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[12px] font-medium
+      transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+      focus:outline-none focus:ring-2 focus:ring-navy-300;
+  }
+  .btn-primary {
+    @apply btn bg-navy-700 text-white hover:bg-navy-600;
+  }
+  .btn-secondary {
+    @apply btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn bg-white border border-red-200 text-red-700 hover:bg-red-50;
+  }
+  .btn-khaki {
+    @apply btn bg-khaki-700 text-white hover:bg-khaki-600;
+  }
+  .input {
+    @apply px-2.5 py-1.5 border border-slate-300 rounded text-[13px] bg-white
+      focus:outline-none focus:ring-2 focus:ring-navy-200 focus:border-navy-400
+      placeholder:text-slate-400;
+  }
+  .label {
+    @apply block text-[11px] font-medium text-slate-500 uppercase tracking-wide mb-1;
+  }
+  .badge {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-[10.5px] font-medium;
+  }
+  .table-head {
+    @apply text-[10.5px] uppercase tracking-wider text-slate-500 font-semibold text-left;
+  }
+}
